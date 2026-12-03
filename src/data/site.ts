@@ -1,8 +1,9 @@
 // Fontes dos dados (consultadas em dez/2026):
-// - Perfil no Google ("Nutricionista Menopausa e climatério - Patrícia de Souza"): nome, coordenadas.
-// - Diretório local (localtreino.com): endereço completo, CEP e telefone do perfil do Google.
-// - Doctoralia (perfil "Patrícia de Souza Pereira"): CRN, formação, bio, áreas tratadas e avaliações.
-// - Instagram @nutripatisouza e Facebook /nutricoachpatriciadesouza: links dos perfis.
+// - Perfil no Google ("Nutricionista Menopausa e climatério - Patrícia de Souza"): endereço, telefone,
+//   horários (seg. a sex., 8h às 17h30, presencial e on-line), acessibilidade, pagamentos, nota 5,0
+//   (19 avaliações), depoimentos e as fotos (hero, formatura, recepção e sala de atendimento).
+// - Instagram @nutripatisouza: identidade visual (carmim sobre creme) e bio ("+100 mulheres transformadas").
+// - Doctoralia (perfil "Patrícia de Souza Pereira"): CRN, formação, bio e áreas tratadas.
 
 const googleProfile =
   "https://www.google.com/maps/place/Nutricionista+Menopausa+e+climat%C3%A9rio+-+Patr%C3%ADcia+de+Souza/@-29.920141,-51.1805206,17z/data=!4m6!3m5!1s0x4c532560ab2afe15:0xe917f5a3d1c3c6af!8m2!3d-29.920141!4d-51.1805206!16s%2Fg%2F11vsv5kr75";
@@ -30,17 +31,13 @@ export const site = {
   doctoralia,
   hours: [
     {
-      days: "Atendimento particular",
-      time: "Presencial no Centro de Canoas · Agendamento via WhatsApp",
+      days: "Segunda a sexta",
+      time: "8h às 17h30 · Presencial e online, com agendamento",
     },
   ],
   googleProfile,
-  // Nota e número de avaliações exibidos no selo da seção de depoimentos.
-  rating: {
+  googleRating: {
     score: "5,0",
-    count: 29,
-    source: "Doctoralia" as "Google" | "Doctoralia",
-    url: doctoralia as string,
   },
   geo: {
     latitude: -29.920141,
@@ -54,7 +51,7 @@ export const site = {
   seo: {
     title: "Nutricionista em Canoas | Patrícia de Souza · Menopausa e Climatério",
     description:
-      "Nutricionista em Canoas/RS especialista em menopausa e climatério. Patrícia de Souza (CRN-2 9815): atendimento integrativo, humanizado e personalizado, com fitoterapia, no Centro de Canoas.",
+      "Nutricionista em Canoas/RS especialista em menopausa e climatério. Patrícia de Souza (CRN-2 9815): atendimento integrativo, humanizado e personalizado, com fitoterapia, no Centro de Canoas e online.",
     url: "https://studiotche.github.io/nutricionista-patricia-de-souza/",
     ogImage: "/assets/images/og-patricia-de-souza.jpg",
   },
@@ -62,10 +59,10 @@ export const site = {
     eyebrow: "Menopausa & Climatério · Centro de Canoas",
     title: "Nutricionista em Canoas, Patrícia de Souza",
     titleHighlight: "Patrícia de Souza",
-    floatingKicker: "Especialista em",
-    floatingTitle: "Menopausa e Climatério.",
+    floatingKicker: "Mais de 100 mulheres",
+    floatingTitle: "transformadas.",
     description:
-      "Um acompanhamento integrativo, humanizado e personalizado para a mulher no climatério e na menopausa: atenção a cada sintoma, alimentação e fitoterapia, no Centro de Canoas.",
+      "Te mostro o caminho para aliviar os sintomas do climatério e da menopausa, com um acompanhamento integrativo, humanizado e personalizado: alimentação, suplementação e fitoterapia, no Centro de Canoas e online.",
   },
   about: {
     eyebrow: "Muito prazer, sou a Patrícia!",
@@ -74,26 +71,27 @@ export const site = {
     paragraphs: [
       "Sou nutricionista especialista em menopausa e climatério e trabalho com o tratamento integrativo.",
       "Prezo por um tratamento humanizado e personalizado para cada paciente que chega até mim. Olho com atenção para cada sintoma e ajudo você a entender como ele se relaciona com essa fase da vida.",
-      "Me especializei em saúde da mulher e na prescrição de fitoterápicos. Sou formada pela Unisinos e atendo no Centro de Canoas, com horário agendado pelo WhatsApp.",
+      "Me especializei em saúde da mulher e na prescrição de fitoterápicos. Sou formada pela Unisinos e atendo no Centro de Canoas e online, com horário agendado pelo WhatsApp.",
     ],
     monogram: "PS",
     monogramCaption: "menopausa e climatério",
   },
   trust: [
     "Especialista em menopausa e climatério",
-    "Abordagem integrativa e fitoterapia",
-    "Atendimento humanizado e particular",
+    "Mais de 100 mulheres acompanhadas",
+    "Consultas presenciais e online",
   ],
   assets: {
     logo: "/assets/images/logo-nutricionista-patricia-de-souza.svg",
     logoWhite: "/assets/images/logo-nutricionista-patricia-de-souza-branco.svg",
     hero: "/assets/images/hero-patricia-de-souza.webp",
+    heroMobile: "/assets/images/hero-mobile-patricia-de-souza.webp",
     about: "/assets/images/sobre-patricia-de-souza.webp",
     processBg: "/assets/images/fundo-folhas-patricia-de-souza.webp",
     favicon: "/assets/images/favicon-patricia-de-souza.webp",
+    consultorio: "/assets/images/consultorio-patricia-de-souza.webp",
+    atendimento: "/assets/images/atendimento-patricia-de-souza.webp",
   },
-  // Fotos do consultório: a galeria da seção "Locais" só aparece quando houver imagens aqui.
-  gallery: [] as { src: string; alt: string }[],
 } as const;
 
 export const specialties = [
@@ -135,59 +133,45 @@ export const pillars = [
   },
 ] as const;
 
-// Avaliações reais de pacientes no perfil da Patrícia no Doctoralia (nota 5,0 · 29 avaliações).
-// Textos das pacientes, só com ajustes de pontuação. Quando o texto aparece cortado no site de origem,
-// o depoimento termina na última frase completa.
-// Para usar avaliações do Google, troque `source` para "Google" e `profile` para site.googleProfile.
+// Avaliações reais do perfil da Patrícia no Google (nota 5,0 · 19 avaliações, publicadas há 1 a 2 anos).
+// Textos das pacientes, só com ajustes de pontuação e digitação. No depoimento da Gisele, que foi escrito
+// como uma carta, ficaram de fora só a saudação e a assinatura.
 export const testimonials: {
   name: string;
   city?: string;
   dateTime?: string;
   text: string;
-  source: "Google" | "Doctoralia";
   profile?: string;
 }[] = [
   {
-    name: "Susana Terezinha Bernardes Rossa",
-    dateTime: "2024-02-25",
-    text: "Excelente atendimento. A Dra. Patrícia é muito tranquila, ouve com atenção, se mostra interessada no paciente.",
-    source: "Doctoralia",
-    profile: doctoralia,
+    name: "Dany F. S.",
+    text: "A Patrícia é uma ótima profissional. Recentemente fiz um tratamento para sintomas da menopausa e após 2 meses já tive melhoras significativas: meu sono e a névoa mental melhoraram, a ansiedade diminuiu e ganhei mais energia. Receita suplementos que ajudam muito, além de uma dieta com várias opções de alimentação e receitas. Muito atenciosa e sempre disposta a responder dúvidas. Me ajudou muito. Te agradeço de coração.",
+    profile: site.googleProfile,
   },
   {
-    name: "Anna",
-    dateTime: "2024-01-26",
-    text: "A Dra. é super atenciosa. Consegue nos deixar à vontade e faz perguntas importantes para que o tratamento tenha eficácia.",
-    source: "Doctoralia",
-    profile: doctoralia,
+    name: "Gisele",
+    text: "Gostaria de expressar minha imensa satisfação com o seu trabalho. Como sua paciente, tenho observado resultados significativos em pouco tempo. A perda de peso e o alívio dos sintomas da menopausa são notáveis e me motivam a continuar seguindo suas orientações e utilizando os suplementos recomendados. Sua abordagem profissional e o plano alimentar personalizado têm sido fundamentais para o meu bem-estar.",
+    profile: site.googleProfile,
   },
   {
-    name: "Simone Fernandes",
-    dateTime: "2024-01-11",
-    text: "Profissional cuidadosa, simpática e assertiva aos meus objetivos. Já estava me aguardando antes do horário marcado.",
-    source: "Doctoralia",
-    profile: doctoralia,
+    name: "Fernanda Fortes",
+    text: "Profissional super atenciosa e preocupada em atender as particularidades de cada paciente com total empatia. Repassa informações que agregam muita tranquilidade nesta fase tão importante e com tantas mudanças em nossas vidas (climatério/menopausa). Super recomendo!",
+    profile: site.googleProfile,
   },
   {
-    name: "Crisna",
-    dateTime: "2024-02-25",
-    text: "Ótima profissional, atenciosa, atendimento personalizado e humanizado.",
-    source: "Doctoralia",
-    profile: doctoralia,
+    name: "Patrícia Nichele Amaral",
+    text: "Excelente profissional e um amor de pessoa! Atendeu todas as minhas expectativas em relação à menopausa e, por meio de uma alimentação e suplementação personalizadas, conseguiu tratar de todos os meus sintomas. Recomendo de olhos fechados.",
+    profile: site.googleProfile,
   },
   {
-    name: "Teresinha dos Santos",
-    dateTime: "2024-01-24",
-    text: "Excelente profissional, me sinto à vontade e segura. Ótimo atendimento em todos os aspectos.",
-    source: "Doctoralia",
-    profile: doctoralia,
+    name: "Adriana Marcolin Panizzi",
+    text: "Tive uma melhora incrível fazendo tratamento. Profissional e pessoa excelente, muito dedicada no que faz, muito humana, interessada realmente em ajudar quem está nessa fase nada fácil. Super recomendo a todas as mulheres nessa situação.",
+    profile: site.googleProfile,
   },
   {
-    name: "Marlise Teixeira",
-    dateTime: "2024-02-29",
-    text: "Muito boa a consulta. Durante a consulta, tivemos possibilidade de esclarecer pontos importantes.",
-    source: "Doctoralia",
-    profile: doctoralia,
+    name: "Marcia Roselaine Luz de Jesus",
+    text: "Nutricionista maravilhosa! Um trabalho bastante completo, onde ela trata não só a questão alimentar, mas um contexto de corpo e alma! Encontrei na Patrícia, mais do que uma nutricionista, uma amiga querida que me ajudou num momento muito difícil! Na questão dos distúrbios do climatério e menopausa, é expert!",
+    profile: site.googleProfile,
   },
 ];
 
@@ -196,15 +180,15 @@ export const locations = [
     city: "Canoas",
     address: "R. Fioravante Milanês, 82 · Sala 401",
     district: "Centro · Canoas/RS · CEP 92010-240",
-    note: "Clínica Multi Saúde Batista",
-    type: "Presencial · Particular",
+    note: "Clínica Multi Saúde Batista · Entrada e estacionamento com acessibilidade para cadeira de rodas",
+    type: "Presencial · Online · Particular",
   },
 ] as const;
 
 export const faqs = [
   [
     "Onde acontecem as consultas?",
-    "No consultório da R. Fioravante Milanês, 82, sala 401, no Centro de Canoas/RS. O atendimento é presencial e particular.",
+    "No consultório da R. Fioravante Milanês, 82, sala 401 (Clínica Multi Saúde Batista), no Centro de Canoas/RS, de segunda a sexta, das 8h às 17h30. Também atendo online, para quem mora em outras cidades ou estados.",
   ],
   [
     "Como faço para agendar?",
@@ -224,7 +208,7 @@ export const faqs = [
   ],
   [
     "O atendimento é por convênio?",
-    "Não. O atendimento é particular, com horário agendado pelo WhatsApp.",
+    "Não. O atendimento é particular, com horário agendado pelo WhatsApp. No consultório, você pode pagar com cartão de crédito, de débito ou por aproximação.",
   ],
 ] as const;
 

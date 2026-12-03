@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="512pt" height="512pt" viewBox="0 0 512 512">
-  <g fill="none" stroke="#7A2F4D" stroke-width="27" stroke-linejoin="round">
+  <g fill="none" stroke="#9B0B14" stroke-width="27" stroke-linejoin="round">
     <ellipse cx="256" cy="146" rx="56" ry="106" transform="rotate(0 256 256)"/>
     <ellipse cx="256" cy="146" rx="56" ry="106" transform="rotate(60 256 256)"/>
     <ellipse cx="256" cy="146" rx="56" ry="106" transform="rotate(120 256 256)"/>
@@ -8,5 +8,5 @@
     <ellipse cx="256" cy="146" rx="56" ry="106" transform="rotate(240 256 256)"/>
     <ellipse cx="256" cy="146" rx="56" ry="106" transform="rotate(300 256 256)"/>
   </g>
-  <circle cx="256" cy="256" r="46" fill="#7A2F4D"/>
+  <circle cx="256" cy="256" r="46" fill="#9B0B14"/>
 </svg>
