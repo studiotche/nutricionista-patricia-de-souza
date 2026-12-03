@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://studiotche.github.io/nutricionista-patricia-de-souza/sitemap-index.xml
