@@ -16,7 +16,8 @@ Base: template Astro do Studio Tchê (mesma estrutura, classes e fontes Newsread
 Todos os dados estão em `src/data/site.ts`. Fontes usadas:
 
 - Perfil no Google ("Nutricionista Menopausa e climatério - Patrícia de Souza"): endereço, telefone, horários (seg. a sex., 8h às 17h30, presencial e on-line), acessibilidade, formas de pagamento, nota 5,0 (19 avaliações) e os depoimentos.
-- Fotos do perfil no Google: hero (jaleco com frutas), formatura (seção "Sobre"), recepção da Clínica Multi Saúde Batista e sala de atendimento.
+- Fotos do perfil no Google: hero (jaleco com frutas), formatura (seção "Sobre") e recepção da Clínica Multi Saúde Batista.
+- Foto de atendimento (acima do mapa): página da Patrícia no Facebook (post de 26/02/2024).
 - Instagram [@nutripatisouza](https://www.instagram.com/nutripatisouza/): identidade visual e bio ("+100 mulheres transformadas", acompanhamento e curso on-line).
 - Doctoralia (perfil "Patrícia de Souza Pereira"): CRN, formação, bio e áreas tratadas.
 
@@ -33,7 +34,6 @@ São sempre quatro, em `public/assets/images/`:
 
 ## Pendências antes da publicação definitiva
 
-- Foto da Patrícia atendendo uma paciente: o perfil do Google só tem a sala de atendimento vazia, que está no lugar por enquanto.
 - Confirmar com a profissional: e-mail de contato (campo `email`, hoje vazio).
 - Confirmar o domínio próprio (o perfil do Google cita `nutripatriciadesouza.com.br`) e ajustar `site.seo.url`, `astro.config.mjs` e `public/robots.txt`.
 
