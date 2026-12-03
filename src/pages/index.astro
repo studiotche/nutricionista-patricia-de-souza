@@ -51,9 +51,7 @@ const jsonLd = {
     {
       "@type": "Dietitian",
       "@id": `${site.seo.url}/#dietitian`,
-      name: `${site.role} ${site.name}`,
-      description: site.seo.description,
-      url: site.seo.url,
+      name: `${site.fullRole} ${site.name}`,
       image: `${site.seo.url.replace(/\/$/, "")}${site.seo.ogImage}`,
       telephone: `+${site.phoneLink}`,
       priceRange: "$$",
@@ -105,7 +103,14 @@ const jsonLd = {
       rel="preload"
       as="image"
       href={asset(site.assets.hero)}
+      media="(min-width: 761px)"
       fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href={asset(site.assets.heroMobile)}
+      media="(max-width: 760px)"
     />
     <link rel="preload" as="image" href={asset(site.assets.logo)} />
     <link rel="preload" as="image" href={asset("/assets/images/whatsapp.webp")} />
@@ -177,14 +182,18 @@ const jsonLd = {
   </div>
 
   <main id="conteudo">
-    <section class="hero hero--portrait" id="inicio">
+    <section class="hero" id="inicio">
       <div class="hero-visual">
         <picture class="hero-bg">
+          <source
+            media="(max-width: 760px)"
+            srcset={asset(site.assets.heroMobile)}
+          />
           <img
             src={asset(site.assets.hero)}
             alt={`Nutricionista ${site.name} de jaleco, sorrindo, com frutas sobre a mesa do consultório`}
-            width="530"
-            height="530"
+            width="1920"
+            height="1000"
             fetchpriority="high"
           />
         </picture>
@@ -220,13 +229,9 @@ const jsonLd = {
 
     <section class="trust-strip" aria-label="Diferenciais do atendimento">
       <div class="container trust-grid">
-        {
-          site.trust.map((item, index) => (
-            <p>
-              <span>{String(index + 1).padStart(2, "0")}</span> {item}
-            </p>
-          ))
-        }
+        <p><span>01</span> {site.trust[0]}</p><p>
+          <span>02</span> {site.trust[1]}
+        </p><p><span>03</span> {site.trust[2]}</p>
       </div>
     </section>
 
@@ -329,22 +334,21 @@ const jsonLd = {
       <div class="container">
         <div class="testimonial-heading">
           <div>
-            <p class="eyebrow">Quem já se consultou</p><h2>
+            <p class="eyebrow">Mulheres transformadas</p><h2>
               Experiências de <span class="highlight">quem já começou</span>
             </h2>
           </div>
           <div>
             <p>
-              Avaliações de pacientes no perfil da Patrícia no {site.rating.source},
-              sobre o cuidado recebido nas consultas.
+              Avaliações de pacientes no perfil da Patrícia no Google, sobre o
+              cuidado recebido no acompanhamento.
             </p><a
               class="google-rating"
-              href={site.rating.url}
+              href={site.googleProfile}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Nota ${site.rating.score} de 5 em ${site.rating.count} avaliações no ${site.rating.source}`}
+              aria-label={`Avaliação ${site.googleRating.score} de 5 no Google`}
             >
-              {site.rating.source === "Google" && (
               <svg class="google-g" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="#4285F4"
@@ -363,8 +367,7 @@ const jsonLd = {
                   d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"
                 ></path>
               </svg>
-              )}
-              <strong>{site.rating.score}</strong>
+              <strong>{site.googleRating.score}</strong>
               <span class="google-stars" aria-hidden="true">
                 {
                   [0, 1, 2, 3, 4].map(() => (
@@ -374,7 +377,7 @@ const jsonLd = {
                   ))
                 }
               </span>
-              <small>{site.rating.count} avaliações no {site.rating.source}</small>
+              <small>no Google</small>
             </a>
           </div>
         </div>
@@ -384,17 +387,12 @@ const jsonLd = {
               <figure class="testimonial-card">
                 <>
                   <div class="testimonial-topline">
-                    {testimonial.source === "Google" ? (
                     <svg class="google-mark" viewBox="0 0 24 24" aria-hidden="true">
                       <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"></path>
                       <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08-.72-2.45-1.16-4.07-1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"></path>
                       <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"></path>
                       <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"></path>
                     </svg>
-                    ) : (
-                      <span class="quote-mark" aria-hidden="true">&#8220;</span>
-                    )}
-                    <span class="testimonial-stars" aria-label="5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
                   </div>
                   <blockquote>{testimonial.text}</blockquote>
                   <figcaption>
@@ -409,10 +407,10 @@ const jsonLd = {
                             target="_blank"
                             rel="noreferrer"
                           >
-                            Avalia&#231;&#227;o {testimonial.source}
+                            Avalia&#231;&#227;o Google
                           </a>
                         ) : (
-                          <span class="testimonial-source">Avalia&#231;&#227;o {testimonial.source}</span>
+                          <span class="testimonial-source">Avalia&#231;&#227;o Google</span>
                         )}
                       </span>
                     </>
@@ -431,7 +429,7 @@ const jsonLd = {
           <div class="image-frame about-frame">
             <img
               src={asset(site.assets.about)}
-              alt={`Retrato da nutricionista ${site.name}, de jaleco branco e blusa vermelha`}
+              alt={`Nutricionista ${site.name} na formatura do curso de Nutrição, de beca e capelo`}
               width="460"
               height="600"
               loading="lazy"
@@ -479,24 +477,28 @@ const jsonLd = {
             >
           </h2>
         </div>
-        {
-          site.gallery.length > 0 && (
-            <div class="consultorio-gallery" aria-label={`Imagens do consultório em ${site.city}`}>
-              {site.gallery.map((photo) => (
-                <figure>
-                  <img
-                    src={asset(photo.src)}
-                    alt={photo.alt}
-                    width="580"
-                    height="380"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-              ))}
-            </div>
-          )
-        }
+        <div class="consultorio-gallery" aria-label={`Imagens do consultório em ${site.city}`}>
+          <figure>
+            <img
+              src={asset(site.assets.consultorio)}
+              alt={`Recepção da Clínica Multi Saúde Batista, onde fica o consultório da nutricionista ${site.name} no Centro de ${site.city}`}
+              width="580"
+              height="380"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figure>
+            <img
+              src={asset(site.assets.atendimento)}
+              alt={`Sala de atendimento da nutricionista ${site.name} no consultório em ${site.city}`}
+              width="580"
+              height="380"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
         <div class="locations-grid locations-duo">
           {
             locations.map((location) => (
@@ -580,7 +582,7 @@ const jsonLd = {
           </h2>
         </div><div class="contact-details">
           <p>
-            <span>Modalidade</span><strong>Presencial · Particular</strong>
+            <span>Modalidade</span><strong>Presencial e online · Particular</strong>
           </p><p>
             <span>WhatsApp</span><strong>{site.phoneDisplay}</strong>
           </p><a
@@ -608,7 +610,7 @@ const jsonLd = {
         </span>
         <p>
           Atendimento nutricional particular<br />
-          em {site.city}, {site.state}.
+          em {site.city}, {site.state}, e online.
         </p>
       </div>
 
@@ -657,9 +659,6 @@ const jsonLd = {
           </a>
           <a href={site.googleProfile} target="_blank" rel="noreferrer" aria-label="Google" title="Google">
             <span class="social-letter" aria-hidden="true">G</span>
-          </a>
-          <a href={site.doctoralia} target="_blank" rel="noreferrer" aria-label="Doctoralia" title="Doctoralia">
-            <span class="social-letter" aria-hidden="true">D</span>
           </a>
         </div>
         <div class="footer-hours">
