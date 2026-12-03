@@ -395,7 +395,8 @@ summary:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 50%;
+  /* Ancorado no topo: em telas largas o corte vertical sai de baixo (mesa) e nunca da cabeça. */
+  object-position: 62% 0%;
 }
 
 .hero-copy {
@@ -1891,7 +1892,7 @@ body.menu-open {
   }
 
   .hero-bg img {
-    object-position: 68% 50%;
+    object-position: 68% 0%;
   }
 
   .hero-copy {
